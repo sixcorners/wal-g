@@ -4,7 +4,7 @@ target "default" {
 
   matrix = {
     variant        = ["fdb", "gp", "mongo", "mysql", "pg", "redis", "sqlserver"]
-    ubuntu_version = ["24.04"]
+    ubuntu_version = ["22.04"]
   }
 
   args = {

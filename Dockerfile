@@ -8,8 +8,8 @@ ENV PATH=/opt/wal-g:$PATH
 ARG UBUNTU_VERSION VARIANT TARGETARCH
 RUN mkdir /opt/wal-g \
  && cd /opt/wal-g \
- && if [ "$TARGETARCH" = "arm64" ]; then TARGETARCH=aarch64; fi \
- && curl -fLO https://github.com/wal-g/wal-g/releases/latest/download/wal-g-$VARIANT-ubuntu-$UBUNTU_VERSION-$TARGETARCH.tar.gz{,.sha256} \
+ && if [ "$TARGETARCH" = "arm64" ]; then ARCH=aarch64; else ARCH="$TARGETARCH"; fi \
+ && curl -fLOs "https://github.com/wal-g/wal-g/releases/latest/download/wal-g-$VARIANT-ubuntu-$UBUNTU_VERSION-$ARCH.tar.gz"{.sha256,} \
  && sha256sum -c *.sha256 \
  && rm *.sha256 \
  && tar -xvzf *.tar.gz \
