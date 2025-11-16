@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1
+ARG UBUNTU_VERSION
+FROM ubuntu:$UBUNTU_VERSION
+RUN apt-get update \
+ && apt-get install -y curl \
+ && rm -rf /var/lib/apt/lists/*
+ENV PATH=/opt/wal-g:$PATH
+ARG UBUNTU_VERSION VARIANT TARGETARCH
+RUN mkdir /opt/wal-g \
+ && cd /opt/wal-g \
+ && if [ "$TARGETARCH" = "arm64" ]; then TARGETARCH=aarch64; fi \
+ && curl -fLO https://github.com/wal-g/wal-g/releases/latest/download/wal-g-$VARIANT-ubuntu-$UBUNTU_VERSION-$TARGETARCH.tar.gz{,.sha256} \
+ && sha256sum -c *.sha256 \
+ && rm *.sha256 \
+ && tar -xvzf *.tar.gz \
+ && rm *.tar.gz \
+ && mv * wal-g
+USER daemon
