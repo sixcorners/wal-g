@@ -24,3 +24,5 @@ jobs:
           VERSION: ${{ steps.eval.outputs.VERSION }}
         with:
           push: true
+          set: |
+            *.platform=linux/amd64,linux/arm64

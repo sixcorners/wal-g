@@ -3,8 +3,7 @@ variable "VERSION" {
 }
 
 target "default" {
-  name      = variant
-  platforms = ["linux/amd64", "linux/arm64"]
+  name = variant
 
   matrix = {
     ubuntu_version = ["22.04"]
