@@ -2,8 +2,12 @@ variable "VERSION" {
   default = "v3.0.7"
 }
 
+// https://github.com/docker/metadata-action?tab=readme-ov-file#bake-definition
+target "docker-metadata-action" {}
+
 target "default" {
-  name = variant
+  inherits = ["docker-metadata-action"]
+  name     = variant
 
   matrix = {
     ubuntu_version = ["22.04"]
