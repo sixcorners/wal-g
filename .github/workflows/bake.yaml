@@ -12,6 +12,10 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - id: eval
+        run: curl -fsL https://api.github.com/repos/wal-g/wal-g/releases/latest | jq -r '"VERSION=\(.tag_name)"' >>"$GITHUB_OUTPUT"
       - uses: docker/bake-action@v6
+        env:
+          VERSION: ${{ steps.eval.outputs.VERSION }}
         with:
           push: true

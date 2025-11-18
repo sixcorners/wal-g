@@ -1,15 +1,20 @@
+variable "VERSION" {
+  default = "v3.0.7"
+}
+
 target "default" {
   name      = variant
   platforms = ["linux/amd64", "linux/arm64"]
 
   matrix = {
-    variant        = ["fdb", "gp", "mongo", "mysql", "pg", "redis", "sqlserver"]
     ubuntu_version = ["22.04"]
+    variant        = ["fdb", "gp", "mongo", "mysql", "pg", "redis", "sqlserver"]
   }
 
   args = {
-    VARIANT        = variant
     UBUNTU_VERSION = ubuntu_version
+    VARIANT        = variant
+    VERSION        = VERSION
   }
 
   tags = ["ghcr.io/sixcorners/wal-g:${variant}"]
