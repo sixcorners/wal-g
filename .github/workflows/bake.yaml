@@ -23,10 +23,6 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      - uses: docker/metadata-action@v5
-        id: meta
-        with:
-          images: ghcr.io/${{ github.repository }}
       - id: eval
         shell: bash
         run: curl -fsL https://api.github.com/repos/wal-g/wal-g/releases/latest | jq -er '"VERSION=\(.tag_name)"' >>"$GITHUB_OUTPUT"
@@ -35,8 +31,5 @@ jobs:
           VERSION: ${{ steps.eval.outputs.VERSION }}
         with:
           push: true
-          files: |
-            ./docker-bake.hcl
-            cwd://${{ steps.meta.outputs.bake-file }}
           set: |
             *.platform=linux/amd64,linux/arm64
