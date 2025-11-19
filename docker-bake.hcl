@@ -15,6 +15,7 @@ target "default" {
   }
 
   args = {
+    ARCH           = split("/", BAKE_LOCAL_PLATFORM)[1] == "arm64" ? "aarch64" : split("/", BAKE_LOCAL_PLATFORM)[1]
     UBUNTU_VERSION = ubuntu_version
     VARIANT        = variant
     VERSION        = VERSION
