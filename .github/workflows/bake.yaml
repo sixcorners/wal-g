@@ -29,7 +29,8 @@ jobs:
         with:
           images: ghcr.io/${{ github.repository }}
       - id: eval
-        run: curl -fsL https://api.github.com/repos/wal-g/wal-g/releases/latest | jq -r '"VERSION=\(.tag_name)"' >>"$GITHUB_OUTPUT"
+        shell: bash
+        run: curl -fsL https://api.github.com/repos/wal-g/wal-g/releases/latest | jq -er '"VERSION=\(.tag_name)"' >>"$GITHUB_OUTPUT"
       - uses: docker/bake-action@v6
         env:
           VERSION: ${{ steps.eval.outputs.VERSION }}
